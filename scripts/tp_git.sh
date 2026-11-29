@@ -1,15 +1,20 @@
 #!/usr/bin/env bash
 set -e
 WORK="${1:-$HOME/tp_git_work}"
-REMOTE_URL="${REMOTE_URL:-$WORK/github_simule/TP_GiT.git}"
+REMOTE_URL="${REMOTE_URL:-https://github.com/Sarrah-1/TP_GiT.git}"
+
+if [ "$WORK" = "$HOME" ] || [ "$WORK" = "/" ]; then
+  echo "Choisis un sous-dossier (ex. ~/tp_git_work), pas ton dossier personnel."; exit 1
+fi
 mkdir -p "$WORK"; cd "$WORK"
-step(){ echo; echo "=================== $* ==================="; }
+exec > >(tee "$WORK/execution_log.txt") 2>&1
+step(){ echo; echo "== $* =="; }
 run(){ echo "\$ $*"; eval "$@"; }
 
 step "Étape 1 — Vérification et configuration"
 run git --version
-git config --global user.name  >/dev/null || git config --global user.name "Nom Prenom"
-git config --global user.email >/dev/null || git config --global user.email "email@example.com"
+git config --global user.name  >/dev/null || git config --global user.name "OUADAY SARA"
+git config --global user.email >/dev/null || git config --global user.email "saraouaday1@gmail.com"
 git config --global init.defaultBranch master
 run "git config --global --list | grep -E 'user\.|init\.'"
 
@@ -77,7 +82,6 @@ run git clone -q "$REMOTE_URL" TP_GiT; cd TP_GiT; run git remote -v
 step "Étape 12 — description.txt + commit sans -m"
 echo "Dépôt utilisé pour le TP_Git du cours." > description.txt
 run git add description.txt
-# git commit (sans -m) ouvre l'éditeur ; ici on simule l'éditeur :
 GIT_EDITOR="printf 'Première révision\n\nAjout du fichier description.txt\n' >" git commit -q
 echo "\$ git commit   # (éditeur ouvert, message saisi : 'Première révision')"
 run git log --oneline
@@ -133,7 +137,6 @@ else echo "# javac absent : sortie attendue 1 / 2 / 3"; fi
 run git checkout -q master
 run "ls Test.java 2>&1 || echo '-> Test.java absent sur master'"
 run git status
-# --no-ff pour obtenir un vrai commit de merge (sinon fast-forward)
 run git merge --no-ff -q fr-main -m "\"Merge branch 'fr-main' into master\""
 run git log --graph --pretty=short --max-count=8
 run git log --merges --oneline --max-count=1
