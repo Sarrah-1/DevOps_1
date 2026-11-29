@@ -77,7 +77,7 @@ if [[ "$REMOTE_URL" == "$WORK/github_simule/"* ]]; then
   rm -rf github_simule; mkdir -p github_simule; git init -q --bare "$REMOTE_URL"
 fi
 rm -rf TP_GiT tmp
-run git clone -q "$REMOTE_URL" TP_GiT; cd TP_GiT; run git remote -v
+run git clone -q "$REMOTE_URL" TP_GiT; cd TP_GiT; git symbolic-ref HEAD refs/heads/master; run git remote -v
 
 step "Étape 12 — description.txt + commit sans -m"
 echo "Dépôt utilisé pour le TP_Git du cours." > description.txt
@@ -93,7 +93,7 @@ run git add description.txt; run git commit -q -m "\"deuxième revision\""; run 
 step "Étape 15 (préparation) — seconde copie clonée AVANT le push"
 mkdir -p "$WORK/tmp"; cd "$WORK/tmp"
 run git clone -q "$REMOTE_URL" TP_GiT 2>&1 || true
-cd TP_GiT; run "git log --oneline 2>&1 || true"; run ls -A
+cd TP_GiT; git symbolic-ref HEAD refs/heads/master; run "git log --oneline 2>&1 || true"; run ls -A
 cd "$WORK/TP_GiT"
 
 step "Étape 14 — Premier push"
@@ -132,7 +132,7 @@ for n in 1 2 3; do
 done
 run cat Test.java
 run git log --oneline --max-count=5
-if command -v javac >/dev/null; then run javac Test.java; run java Test; rm -f Test.class
+if command -v javac >/dev/null; then run javac --release 8 Test.java; run java Test; rm -f Test.class
 else echo "# javac absent : sortie attendue 1 / 2 / 3"; fi
 run git checkout -q master
 run "ls Test.java 2>&1 || echo '-> Test.java absent sur master'"
