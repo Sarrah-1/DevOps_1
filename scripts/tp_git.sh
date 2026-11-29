@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# TP Git — script complet (Linux/macOS). Usage : bash tp_git.sh <dossier_de_travail>
-# Pour GitHub : remplacer REMOTE_URL par git@github.com:<identifiant>/TP_GiT.git
 set -e
 WORK="${1:-$HOME/tp_git_work}"
 REMOTE_URL="${REMOTE_URL:-$WORK/github_simule/TP_GiT.git}"
@@ -85,7 +83,7 @@ echo "\$ git commit   # (éditeur ouvert, message saisi : 'Première révision')
 run git log --oneline
 
 step "Étape 13 — Deuxième révision"
-echo "Nom : <Nom> <Prenom>" >> description.txt
+echo "Nom : OUADAY SARA" >> description.txt
 run git add description.txt; run git commit -q -m "\"deuxième revision\""; run git log --oneline
 
 step "Étape 15 (préparation) — seconde copie clonée AVANT le push"
