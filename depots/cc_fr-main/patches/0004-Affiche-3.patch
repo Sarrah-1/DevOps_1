@@ -1,0 +1,23 @@
+From 2ca5692f8404692e7876c2dbeeb8e0cb2f22f281 Mon Sep 17 00:00:00 2001
+From: Nom Prenom <email@example.com>
+Date: Sun, 29 Nov 2026 03:11:51 +0000
+Subject: [PATCH 4/4] Affiche 3
+
+---
+ Test.java | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Test.java b/Test.java
+index 32ddd34..09202ca 100644
+--- a/Test.java
++++ b/Test.java
+@@ -2,5 +2,6 @@ public class Test {
+     public static void main(String[] args) {
+         System.out.println("1");
+         System.out.println("2");
++        System.out.println("3");
+     }
+ }
+-- 
+2.43.0
+

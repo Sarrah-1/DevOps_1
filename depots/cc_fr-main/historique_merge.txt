@@ -1,0 +1,11 @@
+*   2cf11fa Merge branch 'fr-main' into master
+|\  
+| * 2ca5692 Affiche 3
+| * 94ecb43 Affiche 2
+| * 4d50c34 Affiche 1
+| * 3662d10 Ajout méthode main
+|/  
+* 8b61ae5 
+* 153eaee commit 1
+* 26b03ee commit 1
+* a2496b4 commit 1

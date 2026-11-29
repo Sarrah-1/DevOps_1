@@ -1,0 +1,444 @@
+
+=================== Étape 1 — Vérification et configuration ===================
+$ git --version
+git version 2.43.0
+$ git config --global --list | grep -E 'user\.|init\.'
+user.name=Nom Prenom
+user.email=email@example.com
+init.defaultbranch=master
+
+=================== Étape 2 — Dépôt local sandwich ===================
+$ mkdir sandwich
+$ git init
+Initialized empty Git repository in /tmp/tp/work/sandwich/.git/
+
+=================== Étape 3 — Création de burger.txt (untracked) ===================
+$ git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	burger.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+=================== Étape 4 — Workflow add / commit ===================
+$ git add burger.txt
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   burger.txt
+
+$ git diff --cached
+diff --git a/burger.txt b/burger.txt
+new file mode 100644
+index 0000000..3788869
+--- /dev/null
++++ b/burger.txt
+@@ -0,0 +1,5 @@
++steak
++salade
++tomate
++cornichon
++fromage
+$ git commit -q -m "Ajout burger.txt"
+$ git status
+On branch master
+nothing to commit, working tree clean
+$ git log
+commit 9827a860e0815e513325cfaa80af468f488b4171
+Author: Nom Prenom <email@example.com>
+Date:   Sun Nov 29 03:11:48 2026 +0000
+
+    Ajout burger.txt
+
+=================== Étape 5 — git diff vs git diff --cached ===================
+# avant add :
+$ git diff
+diff --git a/burger.txt b/burger.txt
+index 3788869..edac3c1 100644
+--- a/burger.txt
++++ b/burger.txt
+@@ -3,3 +3,4 @@ salade
+ tomate
+ cornichon
+ fromage
++oignon
+$ git add burger.txt
+# après add (git diff vide) :
+$ git diff
+# après add (--cached) :
+$ git diff --cached
+diff --git a/burger.txt b/burger.txt
+index 3788869..edac3c1 100644
+--- a/burger.txt
++++ b/burger.txt
+@@ -3,3 +3,4 @@ salade
+ tomate
+ cornichon
+ fromage
++oignon
+$ git commit -q -m "Ajout oignon dans burger"
+
+=================== Étape 6 — Commits atomiques ===================
+$ git add hot_dog.txt
+$ git commit -q -m "Ajout hot_dog.txt"
+$ git add jambon_beurre.txt
+$ git commit -q -m "Ajout jambon_beurre.txt"
+$ git diff
+diff --git a/hot_dog.txt b/hot_dog.txt
+index 5fdc743..eefb225 100644
+--- a/hot_dog.txt
++++ b/hot_dog.txt
+@@ -1,3 +1,4 @@
+ saucisse
+ pain
+ moutarde
++ketchup
+$ git add hot_dog.txt
+$ git diff --cached
+diff --git a/hot_dog.txt b/hot_dog.txt
+index 5fdc743..eefb225 100644
+--- a/hot_dog.txt
++++ b/hot_dog.txt
+@@ -1,3 +1,4 @@
+ saucisse
+ pain
+ moutarde
++ketchup
+$ git commit -q -m "Ajout ketchup dans hot_dog"
+$ git add jambon_beurre.txt
+$ git commit -q -m "Ajout cornichons dans jambon_beurre"
+$ git add croque_monsieur.txt
+$ git commit -q -m "Ajout croque_monsieur.txt"
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+=================== Étape 7 — Historique ===================
+$ git log --oneline
+2ef2b60 Ajout croque_monsieur.txt
+fbf41d2 Ajout cornichons dans jambon_beurre
+003faa8 Ajout ketchup dans hot_dog
+e610f13 Ajout jambon_beurre.txt
+dcc11c2 Ajout hot_dog.txt
+0a2dfb0 Ajout oignon dans burger
+9827a86 Ajout burger.txt
+$ git log --graph --pretty=short
+* commit 2ef2b6005b0f73a67279ed63297a1e38305d893e
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout croque_monsieur.txt
+| 
+* commit fbf41d2059de8ae91077b622d245cce2c0b7f99d
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout cornichons dans jambon_beurre
+| 
+* commit 003faa8c3a5c39a3b49e3aa772cf1975499b27bb
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout ketchup dans hot_dog
+| 
+* commit e610f1391cacbfac9532e3233928550ad4af493d
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout jambon_beurre.txt
+| 
+* commit dcc11c2bd526bf62d647f80524cf1142347ae575
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout hot_dog.txt
+| 
+* commit 0a2dfb0bd737c8e60608307e455a38d4ef252415
+| Author: Nom Prenom <email@example.com>
+| 
+|     Ajout oignon dans burger
+| 
+* commit 9827a860e0815e513325cfaa80af468f488b4171
+  Author: Nom Prenom <email@example.com>
+  
+      Ajout burger.txt
+$ git rev-parse HEAD   # hash du dernier commit
+2ef2b6005b0f73a67279ed63297a1e38305d893e
+
+=================== Étape 8 — Annulation : reset + checkout -- ===================
+$ git add burger.txt
+$ git status
+On branch master
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   burger.txt
+
+$ git reset -q burger.txt
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   burger.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git checkout -- burger.txt
+$ git status
+On branch master
+nothing to commit, working tree clean
+
+=================== Étape 9 — Voyage dans le temps (detached HEAD) ===================
+$ git checkout -q dcc11c2bd526bf62d647f80524cf1142347ae575
+$ git status
+HEAD detached at dcc11c2
+nothing to commit, working tree clean
+$ ls
+burger.txt
+hot_dog.txt
+$ git log --oneline
+dcc11c2 Ajout hot_dog.txt
+0a2dfb0 Ajout oignon dans burger
+9827a86 Ajout burger.txt
+$ git log --oneline --all
+2ef2b60 Ajout croque_monsieur.txt
+dcc11c2 Ajout hot_dog.txt
+fbf41d2 Ajout cornichons dans jambon_beurre
+0a2dfb0 Ajout oignon dans burger
+003faa8 Ajout ketchup dans hot_dog
+9827a86 Ajout burger.txt
+e610f13 Ajout jambon_beurre.txt
+
+=================== Étape 10 — Retour sur master ===================
+$ git checkout -q master
+$ git status
+On branch master
+nothing to commit, working tree clean
+$ git branch
+* master
+$ ls
+burger.txt
+croque_monsieur.txt
+hot_dog.txt
+jambon_beurre.txt
+
+=================== Étape 11 — Dépôt distant TP_GiT + clone ===================
+# (GitHub simulé par un dépôt nu local : /tmp/tp/work/github_simule/TP_GiT.git)
+$ git clone -q /tmp/tp/work/github_simule/TP_GiT.git TP_GiT
+warning: You appear to have cloned an empty repository.
+$ git remote -v
+origin	/tmp/tp/work/github_simule/TP_GiT.git (fetch)
+origin	/tmp/tp/work/github_simule/TP_GiT.git (push)
+
+=================== Étape 12 — description.txt + commit sans -m ===================
+$ git add description.txt
+$ git commit   # (éditeur ouvert, message saisi : 'Première révision')
+$ git log --oneline
+13d9722 Première révision
+
+=================== Étape 13 — Deuxième révision ===================
+$ git add description.txt
+$ git commit -q -m "deuxième revision"
+$ git log --oneline
+1f7c3d1 deuxième revision
+13d9722 Première révision
+
+=================== Étape 15 (préparation) — seconde copie clonée AVANT le push ===================
+$ git clone -q /tmp/tp/work/github_simule/TP_GiT.git TP_GiT
+warning: You appear to have cloned an empty repository.
+$ git log --oneline 2>&1 || true
+fatal: your current branch 'master' does not have any commits yet
+$ ls -A
+.git
+
+=================== Étape 14 — Premier push ===================
+$ git push -q origin master
+$ git log --oneline origin/master
+1f7c3d1 deuxième revision
+13d9722 Première révision
+
+=================== Étape 16 — pull dans tmp + restauration d'un fichier supprimé ===================
+$ git pull -q origin master
+$ git log --oneline
+1f7c3d1 deuxième revision
+13d9722 Première révision
+$ ls
+description.txt
+$ rm -f description.txt
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    description.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git checkout -- description.txt
+$ ls
+description.txt
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+# Méthode 2 : git restore description.txt (Git >= 2.23)
+$ rm -f description.txt
+$ git restore description.txt
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+
+=================== Étape 17 — Clone de lachgar/cc ===================
+$ git clone -q https://github.com/lachgar/cc.git
+$ git remote -v
+origin	https://github.com/lachgar/cc.git (fetch)
+origin	https://github.com/lachgar/cc.git (push)
+$ git log --oneline --max-count=10
+8b61ae5 
+153eaee commit 1
+26b03ee commit 1
+a2496b4 commit 1
+
+=================== Étape 18 — Branche fr-main, commits imposés, merge ===================
+$ git branch
+* master
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+$ git branch fr-main
+$ git branch
+  fr-main
+* master
+$ git checkout -q fr-main
+$ git branch
+* fr-main
+  master
+$ git status
+On branch fr-main
+nothing to commit, working tree clean
+$ git add Test.java
+$ git commit -q -m "Ajout méthode main"
+$ git diff
+diff --git a/Test.java b/Test.java
+index 78f2fa9..2875288 100644
+--- a/Test.java
++++ b/Test.java
+@@ -1,4 +1,5 @@
+ public class Test {
+     public static void main(String[] args) {
++        System.out.println("1");
+     }
+ }
+$ git add Test.java
+$ git commit -q -m "Affiche 1"
+$ git diff
+diff --git a/Test.java b/Test.java
+index 2875288..32ddd34 100644
+--- a/Test.java
++++ b/Test.java
+@@ -1,5 +1,6 @@
+ public class Test {
+     public static void main(String[] args) {
+         System.out.println("1");
++        System.out.println("2");
+     }
+ }
+$ git add Test.java
+$ git commit -q -m "Affiche 2"
+$ git diff
+diff --git a/Test.java b/Test.java
+index 32ddd34..09202ca 100644
+--- a/Test.java
++++ b/Test.java
+@@ -2,5 +2,6 @@ public class Test {
+     public static void main(String[] args) {
+         System.out.println("1");
+         System.out.println("2");
++        System.out.println("3");
+     }
+ }
+$ git add Test.java
+$ git commit -q -m "Affiche 3"
+$ cat Test.java
+public class Test {
+    public static void main(String[] args) {
+        System.out.println("1");
+        System.out.println("2");
+        System.out.println("3");
+    }
+}
+$ git log --oneline --max-count=5
+2ca5692 Affiche 3
+94ecb43 Affiche 2
+4d50c34 Affiche 1
+3662d10 Ajout méthode main
+8b61ae5 
+$ javac Test.java
+$ java Test
+1
+2
+3
+$ git checkout -q master
+$ ls Test.java 2>&1 || echo '-> Test.java absent sur master'
+ls: cannot access 'Test.java': No such file or directory
+-> Test.java absent sur master
+$ git status
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+$ git merge --no-ff -q fr-main -m "Merge branch 'fr-main' into master"
+$ git log --graph --pretty=short --max-count=8
+*   commit 2cf11fa7389a9bd1c94ea3572de4d210f2853185
+|\  Merge: 8b61ae5 2ca5692
+| | Author: Nom Prenom <email@example.com>
+| | 
+| |     Merge branch 'fr-main' into master
+| | 
+| * commit 2ca5692f8404692e7876c2dbeeb8e0cb2f22f281
+| | Author: Nom Prenom <email@example.com>
+| | 
+| |     Affiche 3
+| | 
+| * commit 94ecb433009c0e76a8c9b9117d9ab8fb0c8523d9
+| | Author: Nom Prenom <email@example.com>
+| | 
+| |     Affiche 2
+| | 
+| * commit 4d50c3432a2e5d57b440fe7fe1592a4fde0e4264
+| | Author: Nom Prenom <email@example.com>
+| | 
+| |     Affiche 1
+| | 
+| * commit 3662d104c20cd76c038faf28580577dd083cace1
+|/  Author: Nom Prenom <email@example.com>
+|   
+|       Ajout méthode main
+| 
+* commit 8b61ae513088b82a1468b058c222afdde9a79476
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+* commit 153eaeec64867e78cedaf55db31ec32c6ad2090f
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+|     commit 1
+| 
+* commit 26b03ee102a06b8a75fda80fdbcd503a6caff90c
+| Author: lachgar <lachgar.m@gmail.com>
+| 
+|     commit 1
+$ git log --merges --oneline --max-count=1
+2cf11fa Merge branch 'fr-main' into master
+$ git cat-file -p HEAD | grep ^parent   # 2 parents = commit de merge
+parent 8b61ae513088b82a1468b058c222afdde9a79476
+parent 2ca5692f8404692e7876c2dbeeb8e0cb2f22f281
+
+TP terminé.
